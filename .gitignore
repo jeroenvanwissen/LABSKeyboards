@@ -19,3 +19,6 @@ Thumbs.db
 
 # Don't ignore vial-qmk (it's a submodule)
 !vial-qmk/
+
+# Ignore the labskeyboards symlink
+vial-qmk/keyboards/labskeyboards
