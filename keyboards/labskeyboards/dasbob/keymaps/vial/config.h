@@ -24,3 +24,8 @@
 
 /* Key override entries for VIAL */
 #define VIAL_KEY_OVERRIDE_ENTRIES 4
+
+/* Home Row Mods timing configuration */
+#define TAPPING_TERM 200
+#define PERMISSIVE_HOLD
+#define QUICK_TAP_TERM 0  // Disable quick tap to avoid accidental mods
