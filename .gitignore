@@ -1,0 +1,21 @@
+# Build artifacts
+*.hex
+*.bin
+*.uf2
+
+# QMK build directories
+vial-qmk/.build/
+vial-qmk/quantum/version.h
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Don't ignore vial-qmk (it's a submodule)
+!vial-qmk/
