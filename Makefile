@@ -98,15 +98,14 @@ planck_v7-clean:
 	$(MAKE) -C $(VIAL_QMK_DIR) labskeyboards/planck_v7:vial:clean
 
 # ZSA Voyager (52-key split ergonomic, STM32)
-# Uses upstream vial-qmk configuration (complex hardware dependencies)
-voyager:
-	$(MAKE) -C $(VIAL_QMK_DIR) zsa/voyager:vial
+voyager: $(KEYBOARDS_DST)
+	$(MAKE) -C $(VIAL_QMK_DIR) labskeyboards/voyager:vial
 
-voyager-flash:
-	$(MAKE) -C $(VIAL_QMK_DIR) zsa/voyager:vial:flash
+voyager-flash: $(KEYBOARDS_DST)
+	$(MAKE) -C $(VIAL_QMK_DIR) labskeyboards/voyager:vial:flash
 
 voyager-clean:
-	$(MAKE) -C $(VIAL_QMK_DIR) zsa/voyager:vial:clean
+	$(MAKE) -C $(VIAL_QMK_DIR) labskeyboards/voyager:vial:clean
 
 # General clean
 clean:
@@ -148,7 +147,7 @@ help:
 	@echo "  make planck_v7-clean - Clean Planck v7 build"
 	@echo ""
 	@echo "ZSA Voyager (52-key split ergonomic, STM32):"
-	@echo "  make voyager        - Build Voyager firmware (uses upstream)"
+	@echo "  make voyager        - Build Voyager firmware"
 	@echo "  make voyager-flash  - Build and flash via DFU"
 	@echo "  make voyager-clean  - Clean Voyager build"
 	@echo ""
