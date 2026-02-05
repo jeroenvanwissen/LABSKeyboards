@@ -33,6 +33,15 @@ fi
 echo "🔗 Creating symlink..."
 ln -s "$KEYBOARDS_SRC" "$KEYBOARDS_DST"
 
+# Add symlink to submodule's local exclude file (so it doesn't show as untracked)
+EXCLUDE_FILE="$SCRIPT_DIR/.git/modules/vial-qmk/info/exclude"
+if [ -f "$EXCLUDE_FILE" ]; then
+    if ! grep -q "keyboards/labskeyboards" "$EXCLUDE_FILE" 2>/dev/null; then
+        echo "🙈 Adding symlink to submodule's exclude file..."
+        echo "keyboards/labskeyboards" >> "$EXCLUDE_FILE"
+    fi
+fi
+
 echo "✅ Setup complete!"
 echo ""
 echo "To build your keyboard, run:"
