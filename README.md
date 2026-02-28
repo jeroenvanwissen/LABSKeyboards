@@ -9,7 +9,11 @@ LABSKeyboards/
 ├── vial-qmk/              # VIAL QMK submodule
 ├── keyboards/
 │   └── labskeyboards/
-│       └── crkbd_v4/      # Corne v4 keyboard
+│       ├── crkbd_v4/      # Corne v4 keyboard
+│       ├── dasbob/        # DASBOB 36-key split
+│       ├── piantor/       # Piantor 42-key split
+│       ├── planck_v7/     # Planck v7 ortholinear
+│       └── voyager/       # ZSA Voyager split
 ├── Makefile               # Build convenience wrapper
 ├── setup.sh               # Setup script (creates symlinks)
 └── README.md
@@ -59,18 +63,33 @@ make setup
 ### 5. Build firmware
 
 ```bash
-# Build Corne v4
+# Build any keyboard (examples)
 make crkbd_v4
+make dasbob
+make piantor
+make planck_v7
+make voyager
 
-# Build and flash
+# Build and copy to RP2040 (recommended for RP2040-based keyboards)
+make crkbd_v4-copy
+make dasbob-copy
+make piantor-copy
+
+# Build and flash via QMK
 make crkbd_v4-flash
+make planck_v7-flash
+make voyager-flash
 ```
 
 ## Keyboards
 
-| Keyboard | Description | Build Command |
-|----------|-------------|---------------|
-| [Corne v4](keyboards/labskeyboards/crkbd_v4/) | 3x6+3 split with LCD & encoders | `make crkbd_v4` |
+| Keyboard                                        | Description                              | Build Command    |
+| ----------------------------------------------- | ---------------------------------------- | ---------------- |
+| [Corne v4](keyboards/labskeyboards/crkbd_v4/)   | 3x6+3 split with LCD & encoders (RP2040) | `make crkbd_v4`  |
+| [DASBOB](keyboards/labskeyboards/dasbob/)       | 36-key diodeless split (RP2040)          | `make dasbob`    |
+| [Piantor](keyboards/labskeyboards/piantor/)     | 42-key diodeless split (RP2040)          | `make piantor`   |
+| [Planck v7](keyboards/labskeyboards/planck_v7/) | 47-key ortholinear (STM32)               | `make planck_v7` |
+| [ZSA Voyager](keyboards/labskeyboards/voyager/) | 52-key split ergonomic (STM32)           | `make voyager`   |
 
 ## Adding New Keyboards
 
