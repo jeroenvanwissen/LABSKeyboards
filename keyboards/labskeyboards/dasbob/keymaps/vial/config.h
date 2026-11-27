@@ -13,8 +13,8 @@
 /* VIAL secure mode */
 #define VIAL_INSECURE
 
-/* Dynamic keymap layers */
-#define DYNAMIC_KEYMAP_LAYER_COUNT 4
+/* Dynamic keymap layers: BASE, NAV, NUM, SYM, FUN, MOUSE */
+#define DYNAMIC_KEYMAP_LAYER_COUNT 6
 
 /* Tap dance entries for VIAL */
 #define VIAL_TAP_DANCE_ENTRIES 8
@@ -25,7 +25,12 @@
 /* Key override entries for VIAL */
 #define VIAL_KEY_OVERRIDE_ENTRIES 4
 
-/* Home Row Mods timing configuration */
+/*
+ * Home-row mod timing.
+ * Vial's QMK Settings owns all tap-hold behaviour at runtime (tapping term,
+ * permissive hold, quick tap term, chordal hold, flow tap), so PERMISSIVE_HOLD
+ * and QUICK_TAP_TERM defines have no effect here. TAPPING_TERM only sets the
+ * value used after Vial's settings reset, which happens on every new flash.
+ * Tune it in Vial → QMK Settings → Tap-Hold.
+ */
 #define TAPPING_TERM 200
-#define PERMISSIVE_HOLD
-#define QUICK_TAP_TERM 0  // Disable quick tap to avoid accidental mods
